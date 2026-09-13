@@ -16,10 +16,12 @@ Symptom → cause → fix. If your case is not here, check the session log (`%LO
 | *"Dokan Driver Not Found"* dialog | Dokan not installed, or `dokan2.dll` not loadable | Install [Dokan v2](https://github.com/dokan-dev/dokany/releases); reboot if the mount still fails |
 | *"Dokan Driver Incompatible"* | x64/x86 Dokan on an ARM64 system (architecture mismatch) | Install the ARM64 Dokan build, or use the Dokan x64 package on x64 Windows |
 | *"Dokan error: …"*, retries *"attempt 1/2"* | Transient driver failure | Usually resolves on retry; if persistent, reinstall Dokan |
+| *"Dokan Driver Outdated"* — installed version below 2.3.0 | dokan2.dll older than 2.3.0; DokanNet 2.3 needs the `DokanRegisterWaitForFileSystemClosed` export (older drivers crash the app instead of failing cleanly) | Update Dokan ([releases](https://github.com/dokan-dev/dokany/releases)); any 2.3.0+ or 2.x newer release works |
 | *"WinFsp not found"* dialog | WinFsp missing | Install [WinFsp](https://github.com/winfsp/winfsp/releases) 2.1+ |
 | *"WinFsp driver service is not running. Please start the WinFsp.Launcher service."* | `WinFsp.Launcher` service stopped | `sc start WinFsp.Launcher` (admin) or restart via `services.msc` |
 | *"WinFsp version mismatch: installed x.y, required 2.1. Mount blocked."* | WinFsp older than 2.1, or interop/driver mismatch | Upgrade WinFsp to ≥ 2.1 stable. 2.2.x betas are fine |
 | *"WinFsp native DLL could not be loaded"* | Native driver DLL unreadable | Reinstall WinFsp; check that no AV quarantined `winfsp-x64.dll` |
+| *"Missing Application File"* — `winfsp-msil.dll` not found beside the exe | The interop library was removed (typically by antivirus) or the package was extracted incompletely | Restore `winfsp-msil.dll` next to the executable: re-download the complete package, extract **all** files into the same folder, and add an AV exclusion for the file if it keeps disappearing |
 
 ## Mount-point problems
 
@@ -38,6 +40,7 @@ Symptom → cause → fix. If your case is not here, check the session log (`%LO
 | Symptom / message | Cause | Fix |
 |---|---|---|
 | *"The file 'X' is not a supported archive"* | Extension not in the supported list | Rename to the correct extension if it *is* a supported format; otherwise convert |
+| *"The file is not a valid Xbox XISO disc image (.iso, .xiso, or .cso)"* | The file is not an Xbox XDVDFS image — e.g. a PC data-disc ISO, a DVD/Blu-ray image, or a renamed file | Only original Xbox and Xbox 360 game images are supported (this is not a corruption error). See [Archive Support](archive-support#supported-formats) |
 | *"Archive file not found at '…'"* | Path wrong / network share unreachable | Check the path |
 | Password dialog loops, then *"Mount aborted after 3 attempts"* | Wrong password | Verify the password; cancelling stops the mount cleanly |
 | *"The archive file appears to be corrupted, incomplete, or uses an unsupported format/feature"* | Broken download / unsupported feature | Re-download; test the archive in 7-Zip; note that corrupt RARs are reported as corruption (not as password prompts) since 2.9.0 |
